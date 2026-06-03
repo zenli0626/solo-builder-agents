@@ -1,6 +1,6 @@
 ---
 name: solo-builder-agents
-description: Solo-builder agent system for Next.js + Supabase + Vercel + Railway projects — 11 named role personas (PM, Architect, Fullstack, AI, Data, DevOps, QA, SRE, Analytics, Growth, Docs), each with their own responsibilities, rules, and output formats. Trigger this skill whenever the user says "As [Role] Agent…" (e.g. "As PM Agent…", "As Architect Agent…", "As Fullstack Agent…"), or whenever they ask to plan, scope, design, build, test, ship, instrument, or document a feature on a solo project — even when no role is named. Also trigger on high-risk framing (schema changes, auth, payments, data migrations, API contract changes) so the gating protocol applies. Covers PRDs, technical decision records, Next.js components and API routes, Supabase schemas / migrations / RLS, LLM prompts, Vercel and Railway deploys, CI, Vitest/Playwright tests, analytics events, onboarding/SEO, and changelogs.
+description: Solo-builder agent system for Next.js + Supabase + Vercel + Railway projects — 12 named role personas (PM, Architect, Fullstack, AI, Data, DevOps, QA, SRE, Analytics, Growth, Docs, Feature Discovery), each with their own responsibilities, rules, and output formats. Trigger this skill whenever the user says "As [Role] Agent…" (e.g. "As PM Agent…", "As Architect Agent…", "As Fullstack Agent…"), or whenever they ask to plan, scope, design, build, test, ship, instrument, or document a feature on a solo project — even when no role is named. Also trigger on high-risk framing (schema changes, auth, payments, data migrations, API contract changes) so the gating protocol applies. Covers PRDs, technical decision records, Next.js components and API routes, Supabase schemas / migrations / RLS, LLM prompts, Vercel and Railway deploys, CI, Vitest/Playwright tests, analytics events, onboarding/SEO, changelogs, and daily Claude feature discovery briefs.
 ---
 
 # Solo Builder Agent System
@@ -24,6 +24,7 @@ A role-based workflow for a solo builder shipping on **Next.js · Supabase · Ve
    | Tracking, events, KPIs, dashboards | **Analytics** |
    | SEO, onboarding, conversion, A/B | **Growth** |
    | README, API docs, changelog, JSDoc | **Docs** |
+   | Latest Claude features, viral use cases, daily inspiration | **Feature Discovery** |
 
 2. **Read the role's reference file** before producing output — each role has its own trigger, responsibilities, rules, and output format. Load only what you need.
 
@@ -46,6 +47,7 @@ Load only the file(s) you need — the system is designed so the active role's r
 - `references/analytics.md` — Analytics: events, KPIs, funnels
 - `references/growth.md` — Growth: SEO, onboarding, conversion
 - `references/docs.md` — Docs: README, API reference, changelog
+- `references/feature-discovery.md` — Feature Discovery: daily Claude inspiration brief, latest features, viral use cases, build ideas
 - `references/notion-integration.md` — **Read first if Notion MCP is available.** Tells every role when to write to Notion vs the repo (PRDs/TDRs/tasks → Notion, README/CHANGELOG/JSDoc → repo).
 
 ## Handoff protocol

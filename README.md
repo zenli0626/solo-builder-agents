@@ -1,6 +1,6 @@
 # solo-builder-agents
 
-A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/skills) that turns a single solo builder into 11 named role agents for Next.js + Supabase + Vercel + Railway projects.
+A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/skills) that turns a single solo builder into 12 named role agents for Next.js + Supabase + Vercel + Railway projects.
 
 When you say **"As PM Agent…"** or **"As Fullstack Agent…"** (or just ask to plan / build / ship / test / document a feature), Claude loads that role's responsibilities, rules, and output format and stays in scope until you hand off.
 
@@ -19,8 +19,11 @@ When you say **"As PM Agent…"** or **"As Fullstack Agent…"** (or just ask to
 | **Analytics** | Events, KPIs, funnels, dashboards |
 | **Growth** | SEO, onboarding, conversion, A/B tests |
 | **Docs** | README, API reference, changelog, JSDoc |
+| **Feature Discovery** | Daily Claude inspiration brief, latest features, viral use cases, build ideas |
 
 Each role has its own reference file in [`references/`](references/) — only the active role's rules load into context, so the system scales without bloating prompts.
+
+The newest addition is the **Feature Discovery Agent** — a daily scouting routine that replaces the TikTok/Reels scroll habit with a structured 3-minute inspiration brief: latest Anthropic announcements, viral use cases, and concrete build ideas for the day.
 
 ## Install
 
@@ -45,8 +48,25 @@ The skill activates on any of:
 - **Explicit role**: "As PM Agent, write a PRD for…", "As Data Agent, design a schema for…"
 - **Implicit task**: "help me plan a feature", "ship this to Vercel", "add tests for the export endpoint"
 - **High-risk framing**: schema changes, auth, payments, data migrations, API contract changes — the skill's high-risk gate kicks in automatically
+- **Daily discovery**: "what's new with Claude", "give me today's inspiration brief", "what can I build today"
 
 You don't need to memorize the role names. Claude infers the role from the task and tells you which one it's wearing before producing output.
+
+## Daily Feature Discovery
+
+The Feature Discovery Agent replaces the TikTok/Reels scroll with a structured morning brief. Run it any time:
+
+```
+As Feature Discovery Agent, give me today's Claude inspiration brief
+```
+
+Or schedule it to run automatically every day with the `/loop` skill:
+
+```
+/loop 24h As Feature Discovery Agent, give me today's Claude inspiration brief
+```
+
+The brief covers: latest Anthropic announcements → viral use cases from social/Reddit/YouTube → 3 concrete build ideas you can start today. Reads in under 3 minutes.
 
 ## Customizing for your project
 
@@ -72,10 +92,11 @@ solo-builder-agents/
     ├── sre.md
     ├── analytics.md
     ├── growth.md
-    └── docs.md
+    ├── docs.md
+    └── feature-discovery.md
 ```
 
-521 lines total. SKILL.md stays under 120 lines so the always-loaded portion is cheap; role files are loaded on demand.
+~570 lines total. SKILL.md stays under 120 lines so the always-loaded portion is cheap; role files are loaded on demand.
 
 ## Conventions worth knowing
 
